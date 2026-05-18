@@ -10,10 +10,24 @@
     "README.md"
   ],
   "openclaw": {
-    "extensions": ["./index.js"],
+    "extensions": [
+      "./index.js"
+    ],
     "contracts": {
-      "webSearchProviders": ["9router-web"],
-      "webFetchProviders": ["9router-web"]
+      "webSearchProviders": [
+        "9router-web"
+      ],
+      "webFetchProviders": [
+        "9router-web"
+      ]
+    },
+    "compat": {
+      "pluginApi": ">=2026.5.12",
+      "minGatewayVersion": ">=2026.5.12"
+    },
+    "build": {
+      "openclawVersion": "2026.5.12",
+      "pluginSdkVersion": "2026.5.12"
     }
   }
 }
