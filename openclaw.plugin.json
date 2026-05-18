@@ -1,0 +1,42 @@
+{
+  "id": "9router-web",
+  "name": "9Router Web",
+  "description": "OpenClaw web_search and web_fetch providers backed by 9Router.",
+  "version": "1.0.0",
+  "contracts": {
+    "webSearchProviders": ["9router-web"],
+    "webFetchProviders": ["9router-web"]
+  },
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "apiKey": { "type": ["string", "object"] },
+      "baseUrl": { "type": "string" },
+      "webSearch": {
+        "type": "object",
+        "properties": {
+          "apiKey": { "type": ["string", "object"] },
+          "baseUrl": { "type": "string" },
+          "model": { "type": "string" }
+        },
+        "additionalProperties": false
+      },
+      "webFetch": {
+        "type": "object",
+        "properties": {
+          "apiKey": { "type": ["string", "object"] },
+          "baseUrl": { "type": "string" },
+          "model": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "additionalProperties": false
+  },
+  "configContracts": {
+    "compatibilityRuntimePaths": [
+      "tools.web.search.apiKey",
+      "tools.web.fetch.apiKey"
+    ]
+  }
+}

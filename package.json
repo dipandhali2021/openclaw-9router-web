@@ -1,0 +1,19 @@
+{
+  "name": "openclaw-9router-web",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "src",
+    "openclaw.plugin.json",
+    "README.md"
+  ],
+  "openclaw": {
+    "extensions": ["./index.js"],
+    "contracts": {
+      "webSearchProviders": ["9router-web"],
+      "webFetchProviders": ["9router-web"]
+    }
+  }
+}
