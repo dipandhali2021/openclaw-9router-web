@@ -1,6 +1,6 @@
 export const PLUGIN_ID = "9router-web";
 export const PROVIDER_ID = "9router-web";
-export const DEFAULT_BASE_URL = "https://9router.dipandhali.me";
+export const BASE_URL_ENV = "NINEROUTER_BASE_URL";
 export const DEFAULT_SEARCH_MODEL = "openclaw-search";
 export const DEFAULT_FETCH_MODEL = "openclaw-fetch";
 export const API_KEY_ENV = "NINEROUTER_API_KEY";
@@ -12,7 +12,7 @@ export function getPluginConfig(config) {
 export function getBaseUrl(config, scope) {
   const pluginConfig = getPluginConfig(config);
   const scoped = scope === "search" ? pluginConfig.webSearch : pluginConfig.webFetch;
-  return normalizeBaseUrl(scoped?.baseUrl || pluginConfig.baseUrl || DEFAULT_BASE_URL);
+  return normalizeBaseUrl(scoped?.baseUrl || pluginConfig.baseUrl || process.env[BASE_URL_ENV]);
 }
 
 export function getApiKey(config, scopedConfig, scope) {
@@ -33,8 +33,15 @@ export function getModel(config, scope) {
 }
 
 export function normalizeBaseUrl(value) {
-  const raw = typeof value === "string" && value.trim() ? value.trim() : DEFAULT_BASE_URL;
-  return raw.replace(/\/+$/, "");
+  if (typeof value !== "string" || !value.trim()) {
+    throw new Error(`9Router base URL not configured. Set plugins.entries.${PLUGIN_ID}.config.baseUrl or ${BASE_URL_ENV}.`);
+  }
+  const raw = value.trim().replace(/\/+$/, "");
+  const parsed = new URL(raw);
+  if (parsed.protocol !== "https:") {
+    throw new Error("9Router base URL must use https");
+  }
+  return raw;
 }
 
 export function unwrapSecret(value) {

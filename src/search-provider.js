@@ -10,7 +10,7 @@ export function create9RouterWebSearchProvider() {
     credentialLabel: "9Router API key",
     envVars: [API_KEY_ENV],
     placeholder: "sk-...",
-    signupUrl: "https://9router.dipandhali.me/",
+    signupUrl: "https://9router.ai/",
     docsUrl: "https://docs.openclaw.ai/tools/web-search",
     credentialPath: `plugins.entries.${PLUGIN_ID}.config.apiKey`,
     inactiveSecretPaths: [`plugins.entries.${PLUGIN_ID}.config.apiKey`],
