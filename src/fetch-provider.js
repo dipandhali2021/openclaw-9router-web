@@ -14,7 +14,6 @@ export function create9RouterWebFetchProvider() {
     docsUrl: "https://docs.openclaw.ai/tools/web-fetch",
     credentialPath: `plugins.entries.${PLUGIN_ID}.config.apiKey`,
     inactiveSecretPaths: [`plugins.entries.${PLUGIN_ID}.config.apiKey`],
-    autoDetectOrder: 1,
 
     getCredentialValue: (fetchConfig) => getApiKey(undefined, fetchConfig, "fetch"),
     setCredentialValue: (fetchConfigTarget, value) => {
